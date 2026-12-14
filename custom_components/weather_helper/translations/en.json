@@ -1,11 +1,11 @@
 {
   "config": {
     "abort": {
-      "already_configured": "A forecast helper already exists for this weather entity."
+      "already_configured": "This weather entity is already configured."
     },
     "step": {
       "user": {
-        "title": "Create weather forecast helper",
+        "title": "Set up weather forecast sensors",
         "description": "Create sensors from the forecasts provided by a weather entity.",
         "data": {
           "entity_id": "Weather entity",
