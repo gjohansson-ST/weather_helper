@@ -8,12 +8,10 @@
         "title": "Create weather forecast helper",
         "description": "Create sensors from the forecasts provided by a weather entity.",
         "data": {
-          "entity_id": "Weather entity",
-          "update_interval": "Update interval"
+          "entity_id": "Weather entity"
         },
         "data_description": {
-          "entity_id": "The weather entity to fetch forecasts from.",
-          "update_interval": "How often the forecasts are fetched from the weather entity."
+          "entity_id": "The weather entity to fetch forecasts from."
         }
       }
     }
