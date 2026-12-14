@@ -7,8 +7,6 @@ from typing import Any
 
 from homeassistant.components.weather import (
     DOMAIN as WEATHER_DOMAIN,
-)
-from homeassistant.components.weather import (
     SERVICE_GET_FORECASTS,
     WeatherEntityFeature,
 )
