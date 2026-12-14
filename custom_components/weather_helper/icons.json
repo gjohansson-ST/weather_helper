@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "condition": { "default": "mdi:weather-partly-cloudy" },
+      "precipitation_probability": { "default": "mdi:weather-rainy" },
+      "cloud_coverage": { "default": "mdi:weather-cloudy" },
+      "uv_index": { "default": "mdi:sun-wireless" }
+    }
+  }
+}

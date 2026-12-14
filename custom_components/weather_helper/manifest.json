@@ -1,0 +1,13 @@
+{
+  "domain": "weather_helper",
+  "name": "Weather forecast helper",
+  "codeowners": ["@gjohansson-ST"],
+  "config_flow": true,
+  "dependencies": ["weather"],
+  "documentation": "https://github.com/gjohansson-ST/weather_helper",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/gjohansson-ST/weather_helper/issues",
+  "requirements": [],
+  "version": "0.0.0"
+}
