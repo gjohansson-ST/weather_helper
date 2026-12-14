@@ -162,6 +162,7 @@ def config_entry(options: dict[str, Any]) -> MockConfigEntry:
     """Return a config entry."""
     return MockConfigEntry(
         domain=DOMAIN,
+        entry_id="01KCFORECASTHELPERENTRY01",
         title="Home forecast",
         options=options,
         version=1,

@@ -1,0 +1,1102 @@
+# serializer version: 1
+# name: test_snapshot[sensor.home_daily_forecast_condition-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'clear-night',
+        'cloudy',
+        'exceptional',
+        'fog',
+        'hail',
+        'lightning',
+        'lightning-rainy',
+        'partlycloudy',
+        'pouring',
+        'rainy',
+        'snowy',
+        'snowy-rainy',
+        'sunny',
+        'windy',
+        'windy-variant',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_daily_forecast_condition',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Daily forecast condition',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'Daily forecast condition',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'condition',
+    'unique_id': '01KCFORECASTHELPERENTRY01_daily_condition',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_condition-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      'forecast': list([
+        dict({
+          'condition': 'rainy',
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'precipitation': 4.2,
+          'precipitation_probability': 90,
+          'temperature': 8.0,
+          'templow': 2.0,
+        }),
+        dict({
+          'condition': 'partlycloudy',
+          'datetime': '2026-12-15T12:00:00+00:00',
+          'precipitation': 0.0,
+          'precipitation_probability': 10,
+          'temperature': 6.5,
+          'templow': 0.5,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Daily forecast condition',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'clear-night',
+        'cloudy',
+        'exceptional',
+        'fog',
+        'hail',
+        'lightning',
+        'lightning-rainy',
+        'partlycloudy',
+        'pouring',
+        'rainy',
+        'snowy',
+        'snowy-rainy',
+        'sunny',
+        'windy',
+        'windy-variant',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_daily_forecast_condition',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'rainy',
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_low_temperature-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_daily_forecast_low_temperature',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Daily forecast low temperature',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
+    'original_icon': None,
+    'original_name': 'Daily forecast low temperature',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'templow',
+    'unique_id': '01KCFORECASTHELPERENTRY01_daily_templow',
+    'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_low_temperature-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'templow': 2.0,
+        }),
+        dict({
+          'datetime': '2026-12-15T12:00:00+00:00',
+          'templow': 0.5,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Daily forecast low temperature',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_daily_forecast_low_temperature',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_precipitation-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_daily_forecast_precipitation',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Daily forecast precipitation',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.PRECIPITATION: 'precipitation'>,
+    'original_icon': None,
+    'original_name': 'Daily forecast precipitation',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'precipitation',
+    'unique_id': '01KCFORECASTHELPERENTRY01_daily_precipitation',
+    'unit_of_measurement': <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_precipitation-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'precipitation',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'precipitation': 4.2,
+        }),
+        dict({
+          'datetime': '2026-12-15T12:00:00+00:00',
+          'precipitation': 0.0,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Daily forecast precipitation',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPrecipitationDepth.MILLIMETERS: 'mm'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_daily_forecast_precipitation',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '4.2',
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_precipitation_probability-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_daily_forecast_precipitation_probability',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Daily forecast precipitation probability',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Daily forecast precipitation probability',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'precipitation_probability',
+    'unique_id': '01KCFORECASTHELPERENTRY01_daily_precipitation_probability',
+    'unit_of_measurement': '%',
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_precipitation_probability-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'precipitation_probability': 90,
+        }),
+        dict({
+          'datetime': '2026-12-15T12:00:00+00:00',
+          'precipitation_probability': 10,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Daily forecast precipitation probability',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_daily_forecast_precipitation_probability',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '90',
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_temperature-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_daily_forecast_temperature',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Daily forecast temperature',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
+    'original_icon': None,
+    'original_name': 'Daily forecast temperature',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'temperature',
+    'unique_id': '01KCFORECASTHELPERENTRY01_daily_temperature',
+    'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_daily_forecast_temperature-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'temperature': 8.0,
+        }),
+        dict({
+          'datetime': '2026-12-15T12:00:00+00:00',
+          'temperature': 6.5,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Daily forecast temperature',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_daily_forecast_temperature',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '8.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_apparent_temperature-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_apparent_temperature',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast apparent temperature',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast apparent temperature',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'apparent_temperature',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_apparent_temperature',
+    'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_apparent_temperature-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
+      'forecast': list([
+        dict({
+          'apparent_temperature': 5.0,
+          'datetime': '2026-12-14T12:00:00+00:00',
+        }),
+        dict({
+          'apparent_temperature': 4.0,
+          'datetime': '2026-12-14T13:00:00+00:00',
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast apparent temperature',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_apparent_temperature',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '5.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_cloud_coverage-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_cloud_coverage',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast cloud coverage',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Hourly forecast cloud coverage',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'cloud_coverage',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_cloud_coverage',
+    'unit_of_measurement': '%',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_cloud_coverage-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      'forecast': list([
+        dict({
+          'cloud_coverage': 90,
+          'datetime': '2026-12-14T12:00:00+00:00',
+        }),
+        dict({
+          'cloud_coverage': 100,
+          'datetime': '2026-12-14T13:00:00+00:00',
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast cloud coverage',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_cloud_coverage',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '90',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_condition-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'clear-night',
+        'cloudy',
+        'exceptional',
+        'fog',
+        'hail',
+        'lightning',
+        'lightning-rainy',
+        'partlycloudy',
+        'pouring',
+        'rainy',
+        'snowy',
+        'snowy-rainy',
+        'sunny',
+        'windy',
+        'windy-variant',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_condition',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast condition',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.ENUM: 'enum'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast condition',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'condition',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_condition',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_condition-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
+      'forecast': list([
+        dict({
+          'apparent_temperature': 5.0,
+          'cloud_coverage': 90,
+          'condition': 'cloudy',
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'dew_point': 3.0,
+          'humidity': 80,
+          'pressure': 1012.0,
+          'temperature': 7.0,
+          'uv_index': 1,
+          'wind_bearing': 225,
+          'wind_gust_speed': 25.2,
+          'wind_speed': 14.4,
+        }),
+        dict({
+          'apparent_temperature': 4.0,
+          'cloud_coverage': 100,
+          'condition': 'rainy',
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'dew_point': 2.0,
+          'humidity': 92,
+          'pressure': 1012.0,
+          'temperature': 6.0,
+          'uv_index': 1,
+          'wind_bearing': 225,
+          'wind_gust_speed': 25.2,
+          'wind_speed': 14.4,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast condition',
+      <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'clear-night',
+        'cloudy',
+        'exceptional',
+        'fog',
+        'hail',
+        'lightning',
+        'lightning-rainy',
+        'partlycloudy',
+        'pouring',
+        'rainy',
+        'snowy',
+        'snowy-rainy',
+        'sunny',
+        'windy',
+        'windy-variant',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_condition',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'cloudy',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_dew_point-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_dew_point',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast dew point',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast dew point',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'dew_point',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_dew_point',
+    'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_dew_point-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'dew_point': 3.0,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'dew_point': 2.0,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast dew point',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_dew_point',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '3.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_humidity-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_humidity',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast humidity',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.HUMIDITY: 'humidity'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast humidity',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'humidity',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_humidity',
+    'unit_of_measurement': '%',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_humidity-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'humidity',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'humidity': 80,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'humidity': 92,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast humidity',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_humidity',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '80',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_pressure-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_pressure',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast pressure',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.PRESSURE: 'pressure'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast pressure',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'pressure',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_pressure',
+    'unit_of_measurement': <UnitOfPressure.HPA: 'hPa'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_pressure-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'pressure',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'pressure': 1012.0,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'pressure': 1012.0,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast pressure',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfPressure.HPA: 'hPa'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_pressure',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '1012.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_temperature-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_temperature',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast temperature',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.TEMPERATURE: 'temperature'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast temperature',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'temperature',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_temperature',
+    'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_temperature-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'temperature',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'temperature': 7.0,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'temperature': 6.0,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast temperature',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfTemperature.CELSIUS: '°C'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_temperature',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '7.0',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_uv_index-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_uv_index',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast UV index',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Hourly forecast UV index',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'uv_index',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_uv_index',
+    'unit_of_measurement': 'UV index',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_uv_index-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'uv_index': 1,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'uv_index': 1,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast UV index',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'UV index',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_uv_index',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '1',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_bearing-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_wind_bearing',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast wind bearing',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.WIND_DIRECTION: 'wind_direction'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast wind bearing',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'wind_bearing',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_wind_bearing',
+    'unit_of_measurement': '°',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_bearing-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_direction',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'wind_bearing': 225,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'wind_bearing': 225,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast wind bearing',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '°',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_wind_bearing',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '225',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_gust_speed-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_wind_gust_speed',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast wind gust speed',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast wind gust speed',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'wind_gust_speed',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_wind_gust_speed',
+    'unit_of_measurement': <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_gust_speed-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'wind_gust_speed': 25.2,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'wind_gust_speed': 25.2,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast wind gust speed',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_wind_gust_speed',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '25.2',
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_speed-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('test', 'home')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'sensor',
+    'entity_category': None,
+    'entity_id': 'sensor.home_hourly_forecast_wind_speed',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Hourly forecast wind speed',
+    'options': dict({
+    }),
+    'original_device_class': <SensorDeviceClass.WIND_SPEED: 'wind_speed'>,
+    'original_icon': None,
+    'original_name': 'Hourly forecast wind speed',
+    'platform': 'weather_helper',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'wind_speed',
+    'unique_id': '01KCFORECASTHELPERENTRY01_hourly_wind_speed',
+    'unit_of_measurement': <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
+  })
+# ---
+# name: test_snapshot[sensor.home_hourly_forecast_wind_speed-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'datetime': '2026-12-14T12:00:00+00:00',
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'wind_speed',
+      'forecast': list([
+        dict({
+          'datetime': '2026-12-14T12:00:00+00:00',
+          'wind_speed': 14.4,
+        }),
+        dict({
+          'datetime': '2026-12-14T13:00:00+00:00',
+          'wind_speed': 14.4,
+        }),
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Home Hourly forecast wind speed',
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfSpeed.KILOMETERS_PER_HOUR: 'km/h'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.home_hourly_forecast_wind_speed',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '14.4',
+  })
+# ---
