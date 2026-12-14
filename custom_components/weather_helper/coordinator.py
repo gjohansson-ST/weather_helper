@@ -75,8 +75,10 @@ class WeatherHelperCoordinator(DataUpdateCoordinator[ForecastData]):
                 f"Source entity {self.source_entity_id} is not available"
             )
 
+        forecast_types = self.supported_forecast_types()
         data: ForecastData = {}
-        for forecast_type in self.supported_forecast_types():
+        errors: dict[str, HomeAssistantError] = {}
+        for forecast_type in forecast_types:
             try:
                 response = await self.hass.services.async_call(
                     WEATHER_DOMAIN,
@@ -86,12 +88,23 @@ class WeatherHelperCoordinator(DataUpdateCoordinator[ForecastData]):
                     return_response=True,
                 )
             except HomeAssistantError as err:
-                raise UpdateFailed(
-                    f"Could not fetch {forecast_type} forecast from"
-                    f" {self.source_entity_id}: {err}"
-                ) from err
+                # Leave the type out of the data so its entities go unavailable
+                LOGGER.debug(
+                    "Could not fetch %s forecast from %s: %s",
+                    forecast_type,
+                    self.source_entity_id,
+                    err,
+                )
+                errors[forecast_type] = err
+                continue
             entity_response: dict[str, Any] = (response or {}).get(
                 self.source_entity_id, {}
             )
             data[forecast_type] = list(entity_response.get(ATTR_FORECAST) or [])
+
+        if forecast_types and len(errors) == len(forecast_types):
+            raise UpdateFailed(
+                f"Could not fetch any forecast from {self.source_entity_id}: "
+                + "; ".join(f"{type_}: {err}" for type_, err in errors.items())
+            )
         return data
