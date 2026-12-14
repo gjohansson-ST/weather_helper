@@ -46,7 +46,7 @@ CONFIG_SCHEMA = vol.Schema(
             selector.EntitySelectorConfig(domain=WEATHER_DOMAIN)
         ),
     }
-).extend(OPTIONS_SCHEMA.schema)
+)
 
 
 async def validate_user_input(
@@ -56,7 +56,6 @@ async def validate_user_input(
     handler.parent_handler._async_abort_entries_match(
         {CONF_ENTITY_ID: user_input[CONF_ENTITY_ID]}
     )
-    user_input[CONF_UPDATE_INTERVAL] = int(user_input[CONF_UPDATE_INTERVAL])
     return user_input
 
 
