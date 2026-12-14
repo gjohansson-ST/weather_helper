@@ -5,6 +5,7 @@ from datetime import timedelta
 from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.components.recorder.common import async_wait_recording_done
+from syrupy.assertion import SnapshotAssertion
 
 from homeassistant.components.recorder import Recorder
 from homeassistant.components.recorder.history import get_significant_states
@@ -288,3 +289,65 @@ async def test_unload(hass: HomeAssistant, loaded_entry: MockConfigEntry) -> Non
     await hass.async_block_till_done()
 
     assert hass.states.get(HOURLY_CONDITION).state == STATE_UNAVAILABLE
+
+
+async def test_snapshot(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    weather_entry: MockConfigEntry,
+    weather_data: MockWeatherData,
+    config_entry: MockConfigEntry,
+    snapshot: SnapshotAssertion,
+) -> None:
+    """Snapshot the entities created from a short forecast with all values."""
+    weather_data.daily = [
+        Forecast(
+            datetime=f"2026-12-{day}T12:00:00+00:00",
+            condition=condition,
+            native_temperature=temperature,
+            native_templow=temperature - 6,
+            native_precipitation=precipitation,
+            precipitation_probability=probability,
+        )
+        for day, condition, temperature, precipitation, probability in (
+            (14, "rainy", 8.0, 4.2, 90),
+            (15, "partlycloudy", 6.5, 0.0, 10),
+        )
+    ]
+    weather_data.hourly = [
+        Forecast(
+            datetime=f"2026-12-14T{hour:02d}:00:00+00:00",
+            condition=condition,
+            native_temperature=temperature,
+            native_apparent_temperature=temperature - 2,
+            native_dew_point=temperature - 4,
+            humidity=humidity,
+            native_pressure=1012.0,
+            native_wind_speed=4.0,
+            native_wind_gust_speed=7.0,
+            wind_bearing=225,
+            cloud_coverage=cloud_coverage,
+            uv_index=1,
+        )
+        for hour, condition, temperature, humidity, cloud_coverage in (
+            (12, "cloudy", 7.0, 80, 90),
+            (13, "rainy", 6.0, 92, 100),
+        )
+    ]
+    config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    # Registry entries show which sensors are enabled by default
+    entity_entries = sorted(
+        er.async_entries_for_config_entry(entity_registry, config_entry.entry_id),
+        key=lambda entry: entry.entity_id,
+    )
+    for entity_entry in entity_entries:
+        assert entity_entry == snapshot(name=f"{entity_entry.entity_id}-entry")
+
+    await _enable_all(hass, config_entry)
+    for entity_entry in entity_entries:
+        state = hass.states.get(entity_entry.entity_id)
+        assert state, entity_entry.entity_id
+        assert state == snapshot(name=f"{entity_entry.entity_id}-state")
