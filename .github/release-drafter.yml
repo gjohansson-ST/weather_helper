@@ -60,7 +60,7 @@ exclude-contributors:
   - "renovate"
 
 template: |
-  
+
   ## What’s changed
 
   $CHANGES
