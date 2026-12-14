@@ -1,6 +1,7 @@
 {
   "domain": "weather_helper",
   "name": "Weather forecast helper",
+  "categories": ["helpers.calculate_value", "weather_alerts.forecasts"],
   "codeowners": ["@gjohansson-ST"],
   "config_flow": true,
   "dependencies": ["weather"],
