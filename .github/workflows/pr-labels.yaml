@@ -1,0 +1,34 @@
+---
+name: PR Labels
+
+# yamllint disable-line rule:truthy
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - labeled
+      - unlabeled
+      - synchronize
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  pr_labels:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🏷 Verify PR has a valid label
+        env:
+          VALID_LABELS: >-
+            breaking-change bugfix documentation enhancement
+            refactor performance new-feature maintenance ci dependencies
+        run: |
+          jq -e --arg valid "$VALID_LABELS" '
+            ($valid | split(" ")) as $v
+            | [.pull_request.labels[].name] | any(IN($v[]))
+          ' "$GITHUB_EVENT_PATH" > /dev/null || {
+            echo "::error::Add one of these labels: $VALID_LABELS"
+            exit 1
+          }
