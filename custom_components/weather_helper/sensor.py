@@ -179,18 +179,35 @@ async def async_setup_entry(
 ) -> None:
     """Set up forecast sensors from a config entry."""
     coordinator = entry.runtime_data
-    entities: list[WeatherHelperSensor] = []
-    for forecast_type, forecast in coordinator.data.items():
-        # Only create sensors for the kinds the source actually provides
-        provided_keys = {key for item in forecast for key in item}
-        entities.extend(
-            WeatherHelperSensor(coordinator, forecast_type, description)
-            for description in SENSOR_TYPES
-            if description.key in provided_keys
-            # Always create the condition sensor as it carries the full forecast
-            or description.key == ATTR_FORECAST_CONDITION
-        )
-    async_add_entities(entities)
+    added: set[tuple[str, str]] = set()
+
+    @callback
+    def _async_add_new_entities() -> None:
+        """Add sensors for forecast data not seen before.
+
+        Forecast types that failed to fetch are missing from the data, so their
+        sensors are added once a later fetch succeeds.
+        """
+        entities: list[WeatherHelperSensor] = []
+        for forecast_type, forecast in (coordinator.data or {}).items():
+            # Only create sensors for the kinds the source actually provides
+            provided_keys = {key for item in forecast for key in item}
+            for description in SENSOR_TYPES:
+                if (forecast_type, description.key) in added or (
+                    description.key not in provided_keys
+                    # Always create the condition sensor as it has the full forecast
+                    and description.key != ATTR_FORECAST_CONDITION
+                ):
+                    continue
+                added.add((forecast_type, description.key))
+                entities.append(
+                    WeatherHelperSensor(coordinator, forecast_type, description)
+                )
+        if entities:
+            async_add_entities(entities)
+
+    _async_add_new_entities()
+    entry.async_on_unload(coordinator.async_add_listener(_async_add_new_entities))
 
 
 class WeatherHelperSensor(CoordinatorEntity[WeatherHelperCoordinator], SensorEntity):
