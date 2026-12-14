@@ -1,0 +1,96 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A forecast helper already exists for this weather entity."
+    },
+    "step": {
+      "user": {
+        "title": "Create weather forecast helper",
+        "description": "Create sensors from the forecasts provided by a weather entity.",
+        "data": {
+          "entity_id": "Weather entity",
+          "update_interval": "Update interval"
+        },
+        "data_description": {
+          "entity_id": "The weather entity to fetch forecasts from.",
+          "update_interval": "How often the forecasts are fetched from the weather entity."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "update_interval": "Update interval"
+        },
+        "data_description": {
+          "update_interval": "How often the forecasts are fetched from the weather entity."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "condition": {
+        "name": "{forecast_type} forecast condition",
+        "state": {
+          "clear-night": "Clear, night",
+          "cloudy": "Cloudy",
+          "exceptional": "Exceptional",
+          "fog": "Fog",
+          "hail": "Hail",
+          "lightning": "Lightning",
+          "lightning-rainy": "Lightning, rainy",
+          "partlycloudy": "Partly cloudy",
+          "pouring": "Pouring",
+          "rainy": "Rainy",
+          "snowy": "Snowy",
+          "snowy-rainy": "Snowy, rainy",
+          "sunny": "Sunny",
+          "windy": "Windy",
+          "windy-variant": "Windy, cloudy"
+        }
+      },
+      "temperature": {
+        "name": "{forecast_type} forecast temperature"
+      },
+      "templow": {
+        "name": "{forecast_type} forecast low temperature"
+      },
+      "apparent_temperature": {
+        "name": "{forecast_type} forecast apparent temperature"
+      },
+      "dew_point": {
+        "name": "{forecast_type} forecast dew point"
+      },
+      "humidity": {
+        "name": "{forecast_type} forecast humidity"
+      },
+      "precipitation": {
+        "name": "{forecast_type} forecast precipitation"
+      },
+      "precipitation_probability": {
+        "name": "{forecast_type} forecast precipitation probability"
+      },
+      "pressure": {
+        "name": "{forecast_type} forecast pressure"
+      },
+      "wind_speed": {
+        "name": "{forecast_type} forecast wind speed"
+      },
+      "wind_gust_speed": {
+        "name": "{forecast_type} forecast wind gust speed"
+      },
+      "wind_bearing": {
+        "name": "{forecast_type} forecast wind bearing"
+      },
+      "cloud_coverage": {
+        "name": "{forecast_type} forecast cloud coverage"
+      },
+      "uv_index": {
+        "name": "{forecast_type} forecast UV index"
+      }
+    }
+  }
+}
