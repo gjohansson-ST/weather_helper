@@ -10,11 +10,7 @@
 
 **Description:** "Create sensors from the forecasts of any weather entity."
 
-**Version:** 0.0.0 (not yet released)
-
 **Date created:** 2026-12-14
-
-**Last update:** 2026-12-14
 
 ---
 
